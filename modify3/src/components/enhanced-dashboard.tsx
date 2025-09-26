@@ -33,6 +33,8 @@ import { Input } from "@/components/ui/input";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Alert, AlertDescription } from "@/components/ui/alert";
 import { FlutterPreviewFrame, type AppConfig } from "@/components/flutter-preview-frame";
+import { LivePreviewConfig } from "@/components/live-preview-config";
+import { EnhancedFlutterPreview } from "@/components/enhanced-flutter-preview";
 
 interface CustomPage {
   name: string;
@@ -575,7 +577,11 @@ Please generate a complete, production-ready Flutter application that matches th
             </p>
           </CardHeader>
           <CardContent>
-            <FlutterPreviewFrame appConfig={appConfig} />
+            <EnhancedFlutterPreview 
+              appConfig={appConfig} 
+              showInteractionHints={true}
+              enableHapticFeedback={true}
+            />
           </CardContent>
         </Card>
       </div>
@@ -583,35 +589,13 @@ Please generate a complete, production-ready Flutter application that matches th
   );
 
   const renderPreviewStep = () => (
-    <div className="max-w-4xl mx-auto space-y-6">
-      <div className="text-center">
-        <h2 className="text-3xl font-bold mb-2">Preview Your App</h2>
-        <p className="text-muted-foreground">
-          Interact with your app preview below. Navigate between screens, toggle themes, and test functionality.
-        </p>
-      </div>
-
-      <Alert>
-        <Zap className="h-4 w-4" />
-        <AlertDescription>
-          Click on different screen buttons to navigate through your app. All colors, themes, and content are based on your configuration.
-        </AlertDescription>
-      </Alert>
-
-      <div className="flex justify-center">
-        <FlutterPreviewFrame appConfig={appConfig} />
-      </div>
-
-      <div className="flex justify-center space-x-4">
-        <Button variant="outline" onClick={() => setCurrentStep('configure')}>
-          <ArrowLeft className="w-4 w-4 mr-2" />
-          Back to Configure
-        </Button>
-        <Button onClick={handleApprovePreview} className="bg-green-600 hover:bg-green-700">
-          <CheckCircle className="w-4 w-4 mr-2" />
-          Looks Good! Generate Project
-        </Button>
-      </div>
+    <div className="h-screen">
+      <LivePreviewConfig
+        initialConfig={appConfig}
+        onConfigChange={(newConfig) => setAppConfig(newConfig)}
+        onApprove={handleApprovePreview}
+        onBack={() => setCurrentStep('configure')}
+      />
     </div>
   );
 
